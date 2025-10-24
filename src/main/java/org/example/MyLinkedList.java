@@ -2,7 +2,7 @@ package org.example;
 public interface MyLinkedList {
     int size();                  // number of elements
     boolean isEmpty();           // true if size() == 0
-
+     void insert_at(int index,int value);
     void addFirst(int value);    // put at the beginning
     void addLast(int value);     // put at the end (you may traverse to the end)
 

@@ -118,6 +118,35 @@ public class BasicLinkedList implements MyLinkedList {
     }
 
     @Override
+    public void insert_at(int index,int value) {
+        if(index < 0 || index > size) {
+            return;
+        }
+        if(index==0) {
+            this.addFirst(value);
+            return;
+        }
+        if (index == size) {
+            addLast(value);
+            return;
+        }
+        int count=0;
+        ListNode current=this.head;
+        while (current!=null){
+            if(count==index-1){
+                ListNode next=current.getNext();
+                ListNode node=new SimpleNode(value,next);
+                current.setNext(node);
+                size++;
+                return;
+            }
+            current=current.getNext();
+            count++;
+        }
+
+    }
+
+    @Override
     public void print() {
         // TODO: print values like: 1 -> 2 -> 3
         if(this.head==null) {
